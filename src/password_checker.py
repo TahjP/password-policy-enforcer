@@ -10,6 +10,12 @@ def check_uppercase(password: str) -> str | None:
     return None
 
 
+def check_lowercase(password: str) -> str | None:
+    if not any(c.islower() for c in password):
+        return "Add at least 1 lowercase letter (a–z)."
+    return None
+
+
 def main() -> None:
     print("Password Policy Enforcer")
     pw = input("Enter a password to check: ")
@@ -17,6 +23,7 @@ def main() -> None:
     checks = [
         check_min_length(pw, 12),
         check_uppercase(pw),
+        check_lowercase(pw),
     ]
     failures = [c for c in checks if c]
 
