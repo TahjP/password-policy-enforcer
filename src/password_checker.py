@@ -31,6 +31,12 @@ def check_special(password: str) -> str | None:
     return None
 
 
+def check_no_spaces(password: str) -> str | None:
+    if any(c.isspace() for c in password):
+        return "Password must not contain spaces."
+    return None
+
+
 def main() -> None:
     print("Password Policy Enforcer")
     pw = input("Enter a password to check: ")
@@ -41,6 +47,7 @@ def main() -> None:
         check_lowercase(pw),
         check_digit(pw),
         check_special(pw),
+        check_no_spaces(pw),
     ]
     failures = [c for c in checks if c]
 
