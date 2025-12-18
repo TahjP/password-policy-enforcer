@@ -64,6 +64,12 @@ def check_not_contain_username(password: str, username: str | None) -> str | Non
     return None
 
 
+def check_no_repeated_chars(password: str) -> str | None:
+    if re.search(r"(.)\1\1\1", password):
+        return "Avoid repeated characters (e.g., 'aaaa')."
+    return None
+
+
 def validate_password(password: str, username: str | None = None) -> list[str]:
     checks = [
         check_min_length(password, 12),
@@ -74,6 +80,7 @@ def validate_password(password: str, username: str | None = None) -> list[str]:
         check_no_spaces(password),
         check_not_common(password),
         check_not_contain_username(password, username),
+        check_no_repeated_chars(password),
     ]
     return [c for c in checks if c]
 
