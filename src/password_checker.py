@@ -37,26 +37,33 @@ def check_no_spaces(password: str) -> str | None:
     return None
 
 
+def validate_password(password: str) -> list[str]:
+    """
+    Returns a list of policy violations. Empty list = PASS.
+    """
+    checks = [
+        check_min_length(password, 12),
+        check_uppercase(password),
+        check_lowercase(password),
+        check_digit(password),
+        check_special(password),
+        check_no_spaces(password),
+    ]
+    return [c for c in checks if c]
+
+
 def main() -> None:
     print("Password Policy Enforcer")
     pw = input("Enter a password to check: ")
 
-    checks = [
-        check_min_length(pw, 12),
-        check_uppercase(pw),
-        check_lowercase(pw),
-        check_digit(pw),
-        check_special(pw),
-        check_no_spaces(pw),
-    ]
-    failures = [c for c in checks if c]
+    violations = validate_password(pw)
 
-    if failures:
-        print("FAIL:")
-        for f in failures:
-            print(f" - {f}")
+    if violations:
+        print("\nFAIL: Fix the following:")
+        for i, v in enumerate(violations, 1):
+            print(f"  {i}. {v}")
     else:
-        print("PASS: Meets current policy checks")
+        print("\nPASS: Password meets the current policy.")
 
 
 if __name__ == "__main__":
