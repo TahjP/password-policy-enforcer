@@ -1,9 +1,12 @@
 def check_min_length(password: str, min_length: int = 12) -> str | None:
-    """
-    Returns an error message if the password is too short, otherwise None.
-    """
     if len(password) < min_length:
         return f"Password must be at least {min_length} characters."
+    return None
+
+
+def check_uppercase(password: str) -> str | None:
+    if not any(c.isupper() for c in password):
+        return "Add at least 1 uppercase letter (A–Z)."
     return None
 
 
@@ -11,11 +14,18 @@ def main() -> None:
     print("Password Policy Enforcer")
     pw = input("Enter a password to check: ")
 
-    error = check_min_length(pw, 12)
-    if error:
-        print(f"FAIL: {error}")
+    checks = [
+        check_min_length(pw, 12),
+        check_uppercase(pw),
+    ]
+    failures = [c for c in checks if c]
+
+    if failures:
+        print("❌ FAIL:")
+        for f in failures:
+            print(f" - {f}")
     else:
-        print("PASS: Meets minimum length")
+        print("✅ PASS: Meets current policy checks")
 
 
 if __name__ == "__main__":
