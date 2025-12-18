@@ -1,3 +1,6 @@
+SPECIALS = r"""!@#$%^&*()-_=+[]{}|;:'",.<>?/`~"""
+
+
 def check_min_length(password: str, min_length: int = 12) -> str | None:
     if len(password) < min_length:
         return f"Password must be at least {min_length} characters."
@@ -22,6 +25,12 @@ def check_digit(password: str) -> str | None:
     return None
 
 
+def check_special(password: str) -> str | None:
+    if not any(c in SPECIALS for c in password):
+        return "Add at least 1 special character (e.g., ! @ # $)."
+    return None
+
+
 def main() -> None:
     print("Password Policy Enforcer")
     pw = input("Enter a password to check: ")
@@ -31,6 +40,7 @@ def main() -> None:
         check_uppercase(pw),
         check_lowercase(pw),
         check_digit(pw),
+        check_special(pw),
     ]
     failures = [c for c in checks if c]
 
