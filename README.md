@@ -29,3 +29,19 @@ The following test cases will be used to validate password policy enforcement.
 ### Should PASS
 - H3llo!ThisIsStrong
 - Sup3r$ecureP@ssw0rd
+
+## Current Policy
+- Minimum length: 12 characters
+- Requires uppercase letter
+- Requires lowercase letter
+- Requires number
+- Requires special character
+- No spaces allowed
+- Blocks common passwords
+- Optionally blocks passwords containing your name/username
+- Flags repeated characters (4+ in a row)
+
+## Usage
+Run:
+```powershell
+python src\password_checker.py
