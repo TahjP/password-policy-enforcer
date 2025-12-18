@@ -55,7 +55,16 @@ def check_not_common(password: str) -> str | None:
     return None
 
 
-def validate_password(password: str) -> list[str]:
+def check_not_contain_username(password: str, username: str | None) -> str | None:
+    if not username:
+        return None
+    u = normalize(username)
+    if u and u in normalize(password):
+        return "Password must not contain your name/username."
+    return None
+
+
+def validate_password(password: str, username: str | None = None) -> list[str]:
     checks = [
         check_min_length(password, 12),
         check_uppercase(password),
@@ -64,15 +73,17 @@ def validate_password(password: str) -> list[str]:
         check_special(password),
         check_no_spaces(password),
         check_not_common(password),
+        check_not_contain_username(password, username),
     ]
     return [c for c in checks if c]
 
 
 def main() -> None:
     print("Password Policy Enforcer")
+    username = input("Optional: enter your name/username (or press Enter to skip): ").strip() or None
     pw = input("Enter a password to check: ")
 
-    violations = validate_password(pw)
+    violations = validate_password(pw, username=username)
 
     if violations:
         print("\nFAIL: Fix the following:")
