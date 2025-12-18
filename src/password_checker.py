@@ -1,4 +1,16 @@
+import re
+
 SPECIALS = r"""!@#$%^&*()-_=+[]{}|;:'",.<>?/`~"""
+
+COMMON_PASSWORDS = {
+    "password", "password123", "123456", "12345678", "qwerty", "letmein",
+    "admin", "welcome", "iloveyou", "monkey", "football", "abc123",
+    "111111", "000000", "dragon", "sunshine"
+}
+
+
+def normalize(value: str) -> str:
+    return re.sub(r"\s+", "", value.strip().lower())
 
 
 def check_min_length(password: str, min_length: int = 12) -> str | None:
@@ -37,10 +49,13 @@ def check_no_spaces(password: str) -> str | None:
     return None
 
 
+def check_not_common(password: str) -> str | None:
+    if normalize(password) in COMMON_PASSWORDS:
+        return "Password is too common. Choose something less predictable."
+    return None
+
+
 def validate_password(password: str) -> list[str]:
-    """
-    Returns a list of policy violations. Empty list = PASS.
-    """
     checks = [
         check_min_length(password, 12),
         check_uppercase(password),
@@ -48,6 +63,7 @@ def validate_password(password: str) -> list[str]:
         check_digit(password),
         check_special(password),
         check_no_spaces(password),
+        check_not_common(password),
     ]
     return [c for c in checks if c]
 
