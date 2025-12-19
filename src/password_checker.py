@@ -87,17 +87,35 @@ def validate_password(password: str, policy: Policy, username: str | None = None
 
 def main() -> None:
     print("Password Policy Enforcer")
-    username = input("Optional: enter your name/username (or press Enter to skip): ").strip() or None
-    pw = input("Enter a password to check: ")
 
-    violations = validate_password(pw, Policy(), username=username)
+    while True:
+        choice = input("\nChoose an option: (C)heck, (G)enerate, (Q)uit: ").strip().lower()
 
-    if violations:
-        print("\nFAIL: Fix the following:")
-        for i, v in enumerate(violations, 1):
-            print(f"  {i}. {v}")
-    else:
-        print("\nPASS: Password meets the current policy.")
+        if choice in {"q", "quit"}:
+            print("Exiting.")
+            return
+
+        if choice in {"g", "gen", "generate"}:
+            pw = generate_password()
+            print("\nGenerated password:")
+            print(pw)
+            continue
+
+        if choice in {"c", "check"}:
+            username = input("Optional: enter your name/username (or press Enter to skip): ").strip() or None
+            pw = input("Enter a password to check: ")
+
+            violations = validate_password(pw, Policy(), username=username)
+            if violations:
+                print("\nFAIL: Fix the following:")
+                for i, v in enumerate(violations, 1):
+                    print(f"  {i}. {v}")
+            else:
+                print("\nPASS: Password meets the current policy.")
+            continue
+
+        print("Invalid option. Choose C, G, or Q.")
+
 
 
 if __name__ == "__main__":
