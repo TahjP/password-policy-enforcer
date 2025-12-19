@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import re
+import secrets
+import string
 from dataclasses import dataclass
 
 SPECIALS = r"""!@#$%^&*()-_=+[]{}|;:'",.<>?/`~"""
@@ -27,6 +29,25 @@ class Policy:
 
 def normalize(value: str) -> str:
     return re.sub(r"\s+", "", value.strip().lower())
+
+
+def generate_password(length: int = 16) -> str:
+    if length < 12:
+        length = 12
+
+    alphabet = string.ascii_letters + string.digits + SPECIALS
+
+    required = [
+        secrets.choice(string.ascii_uppercase),
+        secrets.choice(string.ascii_lowercase),
+        secrets.choice(string.digits),
+        secrets.choice(SPECIALS),
+    ]
+
+    remaining = [secrets.choice(alphabet) for _ in range(length - len(required))]
+    chars = required + remaining
+    secrets.SystemRandom().shuffle(chars)
+    return "".join(chars)
 
 
 def validate_password(password: str, policy: Policy, username: str | None = None) -> list[str]:
