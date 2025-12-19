@@ -45,3 +45,20 @@ The following test cases will be used to validate password policy enforcement.
 Run:
 ```powershell
 python src\password_checker.py
+
+## Example Output
+
+### Failing password
+Input:
+- password123
+
+Output:
+- Password is too common. Choose something less predictable.
+- Add at least 1 special character (e.g., ! @ # $).
+
+### Passing password
+Input:
+- H3llo!ThisIsStrong
+
+Output:
+- Password meets the current policy.
